@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KH6K72L5');</script>
+<!-- End Google Tag Manager -->
 <title>Clube de Ofertas · Metalúrgica Chicora</title>
 <meta name="description" content="Entre no grupo oficial de ofertas da Metalúrgica Chicora no WhatsApp e receba promoções, novidades, lançamentos e links de compra.">
 <meta name="theme-color" content="#02194f">
@@ -86,6 +89,9 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KH6K72L5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="hero">
   <div class="wrap">
@@ -149,7 +155,7 @@ footer a{color:#fff}
   <div class="wrap">
     <p><strong>Metalúrgica Chicora</strong> · Grupo oficial de ofertas</p>
     <p>Ao entrar no grupo, seu nome e número ficam visíveis para os participantes, conforme as regras do WhatsApp. Você pode sair quando quiser. Esta página não coleta nome nem telefone.</p>
-    <p id="aviso-pixel" hidden>Usamos o Pixel da Meta para medir o resultado dos nossos anúncios.</p>
+    <p>Usamos o Google Tag Manager e ferramentas de anúncios, como o Pixel da Meta, para medir o resultado das nossas campanhas.</p>
   </div>
 </footer>
 
@@ -166,12 +172,13 @@ if (PIXEL_ID) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
-  document.getElementById('aviso-pixel').hidden = false;
 }
 
 /* Clique em qualquer botão de entrada = evento "Lead" */
 document.querySelectorAll('[data-cta]').forEach(function (a) {
   a.addEventListener('click', function () {
+    /* Evento para o GTM: crie um gatilho "Evento personalizado" = clique_grupo_whatsapp */
+    (window.dataLayer = window.dataLayer || []).push({ event: 'clique_grupo_whatsapp', botao: a.id || 'barra-fixa' });
     if (window.fbq) fbq('track', 'Lead', { content_name: 'Grupo WhatsApp Clube de Ofertas' });
   });
 });
